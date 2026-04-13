@@ -1,0 +1,50 @@
+# ── Python ────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.Python
+*.egg-info/
+dist/
+build/
+
+# ── Android ───────────────────────────────────────
+*.iml
+.gradle/
+local.properties
+.idea/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+keystore.properties
+
+# ── Secrets & credentials (always ignore) ─────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+token.json
+credentials.json
+service-account.json
+secrets.json
+secrets/
+
+# ── OS & editor ───────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.swn
+.vscode/settings.json
+.idea/workspace.xml
