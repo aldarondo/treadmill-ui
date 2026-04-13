@@ -4,8 +4,10 @@
 Replace the proprietary iFit software on a NordicTrack Gen 5 treadmill with open, locally-controlled software for treadmill control, workout data export to a custom API, and entertainment (YouTube/streaming) on the console screen.
 
 ## Hardware
-- **Console:** NordicTrack Gen 5, Android 7–9
-- **Motor comms:** USB serial → `uthttpd` WebSocket server on port 80 (local network, no auth)
+- **Console:** NordicTrack Gen 5
+- **IP address:** 192.168.0.70 (static or DHCP — confirm if it changes)
+- **Part number:** 405937
+- **Motor comms:** USB serial → `uthttpd` WebSocket server on port 80 (CONFIRMED CLOSED on firmware 83.x — iFitController approach is not viable)
 - **Key packages to disable:** `com.ifit.launcher`, `com.ifit.eru` or `com.ifit.admin`, `com.ifit.standalone` (keep as user app for motor comms)
 
 ## Approach
@@ -18,7 +20,7 @@ Replace the proprietary iFit software on a NordicTrack Gen 5 treadmill with open
 ## Key Commands
 ```bash
 # ADB connect to console (after enabling USB debugging)
-adb connect <treadmill-ip>:5555
+adb connect 192.168.0.70:5555
 
 # List packages (find iFit services)
 adb shell pm list packages | grep ifit

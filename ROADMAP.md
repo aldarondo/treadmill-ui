@@ -4,28 +4,30 @@
 ---
 
 ## 🔄 In Progress
-- [ ] `[Human]` Identify exact console model number and current firmware version (check Settings → About on the iFit setup screen)
+- [ ] `[Human]` Confirm firmware version — found: Gen 5, IP 192.168.0.70, part# 405937. Still need: Android version + firmware string from Settings → About
 
 ---
 
 ## 🔲 Backlog
 
 ### Phase 1 — Unlock Console
-- [ ] `[Human]` Factory reset via pinhole (power off → unplug → paperclip in reset hole → power on)
-- [ ] `[Human]` Enable Privileged Mode: tap blank area 10×, wait 7s, tap 10× more on iFit setup screen
-- [ ] `[Human]` If PIN required, get bypass code from getresponsecode.com
-- [ ] `[Human]` Enable WiFi via Android Settings (NOT inside iFit app)
-- [ ] `[Human]` Enable USB Debugging in Android Developer Options
-- [ ] `[Code]` Set up ADB on dev machine, connect: `adb connect <treadmill-ip>:5555`
-- [ ] `[Human]` Download and run NordicUnchained batch script from XDA thread (Windows PC required)
-- [ ] `[Human]` Verify Nova Launcher is default home, iFit is demoted to user app
+- [ ] `[Human]` Install Android Platform Tools (ADB) on Windows PC — [developer.android.com/tools/releases/platform-tools](https://developer.android.com/tools/releases/platform-tools)
+- [ ] `[Human]` Download Nova Launcher APK → place in `apks/nova-launcher.apk`
+- [ ] `[Human]` Download QZ Companion APK → place in `apks/qz-companion.apk`
+- [ ] `[Human]` Download YouTube, Firefox, VLC APKs → place in `apks/`
+- [ ] `[Human]` Factory reset via pinhole — see `docs/unlock-guide.md` Phase 1
+- [ ] `[Human]` Enable Privileged Mode (10-tap method) — do NOT connect WiFi yet
+- [ ] `[Human]` Enable USB Debugging in Developer Options, then connect WiFi via Android Settings
+- [ ] `[Human]` Run `scripts/unlock.bat` from Windows PC
+- [ ] `[Human]` Set Nova Launcher as default home when picker appears
+- [ ] `[Human]` Verify: Nova home screen loads, iFit standalone still present
 
 ### Phase 2 — Telemetry & Control
 - [ ] `[Code]` Research QZ Companion APK — latest compatible version for console Android version
 - [ ] `[Human]` Sideload QZ Companion APK onto console via ADB
 - [ ] `[Code]` Install and configure QZ (qdomyos-zwift) on home server (Brian)
 - [ ] `[Code]` Verify QZ ↔ QZ Companion UDP telemetry is flowing (speed, incline, distance)
-- [ ] `[Code]` Explore iFitController WebSocket approach as alternative/supplement — test port 80 on current firmware
+- [x] `[Code]` ~~Explore iFitController WebSocket approach~~ — **DEAD END**: port 80 confirmed closed on firmware 83.x (tested 2026-04-13)
 - [ ] `[Code]` Build custom API bridge: intercept QZ UDP stream → POST to custom API endpoint
 - [ ] `[Code]` Define workout data schema (speed, incline, duration, distance, heart rate, timestamps)
 
