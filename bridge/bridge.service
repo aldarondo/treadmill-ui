@@ -1,0 +1,23 @@
+# Systemd service unit for the treadmill bridge
+# Deploy to: /etc/systemd/system/treadmill-bridge.service
+# Then: systemctl enable treadmill-bridge && systemctl start treadmill-bridge
+
+[Unit]
+Description=NordicTrack Treadmill → API Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=charles
+WorkingDirectory=/home/charles/treadmill-ui/bridge
+ExecStart=/home/charles/treadmill-ui/bridge/venv/bin/python bridge.py \
+    --treadmill-ip 192.168.0.70 \
+    --api-url http://YOUR_API_HOST/api/workouts
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

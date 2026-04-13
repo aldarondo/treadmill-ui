@@ -11,9 +11,10 @@
 ## 🔲 Backlog
 
 ### Phase 1 — Unlock Console
-- [ ] `[Human]` Install Android Platform Tools (ADB) on Windows PC — [developer.android.com/tools/releases/platform-tools](https://developer.android.com/tools/releases/platform-tools)
-- [ ] `[Human]` Download Nova Launcher APK → place in `apks/nova-launcher.apk`
-- [ ] `[Human]` Download QZ Companion APK → place in `apks/qz-companion.apk`
+- [x] `[Code]` ADB installed on Windows PC via winget (`Google.PlatformTools` v37.0.0)
+- [ ] `[Human]` Download Nova Launcher APK v6.2.19 (Android 5+ build) from APKMirror → place in `apks/nova-launcher.apk`
+- [x] `[Code]` QZ Companion v3.6.29 APK downloaded to `apks/QZCompanionNordictrackTreadmill.apk`
+- [x] `[Code]` QZ NordicTrack treadmill APK (nightly 2026-04-13) downloaded to `apks/android-debug-nordictrack-treadmill.apk`
 - [ ] `[Human]` Download YouTube, Firefox, VLC APKs → place in `apks/`
 - [ ] `[Human]` Factory reset via pinhole — see `docs/unlock-guide.md` Phase 1
 - [ ] `[Human]` Enable Privileged Mode (10-tap method) — do NOT connect WiFi yet
@@ -23,18 +24,22 @@
 - [ ] `[Human]` Verify: Nova home screen loads, iFit standalone still present
 
 ### Phase 2 — Telemetry & Control
-- [ ] `[Code]` Research QZ Companion APK — latest compatible version for console Android version
-- [ ] `[Human]` Sideload QZ Companion APK onto console via ADB
-- [ ] `[Code]` Install and configure QZ (qdomyos-zwift) on home server (Brian)
-- [ ] `[Code]` Verify QZ ↔ QZ Companion UDP telemetry is flowing (speed, incline, distance)
+- [x] `[Code]` Research QZ Companion — latest is v3.6.29 (Jan 2025), APK downloaded to `apks/`
+- [x] `[Code]` Research QZ protocol — UDP 8002 (receive), UDP 8003 (send commands), text log format
 - [x] `[Code]` ~~Explore iFitController WebSocket approach~~ — **DEAD END**: port 80 confirmed closed on firmware 83.x (tested 2026-04-13)
-- [ ] `[Code]` Build custom API bridge: intercept QZ UDP stream → POST to custom API endpoint
-- [ ] `[Code]` Define workout data schema (speed, incline, duration, distance, heart rate, timestamps)
+- [x] `[Code]` Build custom API bridge (`bridge/bridge.py`) — listens UDP 8002, parses telemetry, POSTs to API
+- [x] `[Code]` Define workout data schema — speed_kph, incline_pct, heart_rate_bpm, cadence_rpm, power_watts, distance_km, duration_sec, calories_kcal, timestamps
+- [x] `[Code]` Write systemd service unit for bridge (`bridge/bridge.service`)
+- [ ] `[Human]` Sideload QZ Companion APK onto console via ADB (after Phase 1 unlock)
+- [ ] `[Human]` Configure QZ Companion to point at Brian's IP address
+- [ ] `[Code]` Deploy bridge on Brian — set up venv, install deps, configure API URL, enable service
+- [ ] `[Code]` Smoke test: run treadmill, verify telemetry appears in bridge logs
 
 ### Phase 3 — Entertainment
-- [ ] `[Human]` Sideload YouTube APK (find compatible version for Android 7–9)
-- [ ] `[Human]` Sideload Firefox or Chrome APK as browser fallback
-- [ ] `[Human]` Sideload VLC for local media / DLNA streaming
+- [ ] `[Human]` Download YouTube APK — use v18.x or earlier from APKMirror (Android 5+ builds)
+- [ ] `[Human]` Download Firefox APK — v143.0.4 (Android 5+ build) from APKMirror, place in `apks/`
+- [ ] `[Human]` Download VLC APK — v3.7.0 from videolan.org, place in `apks/`
+- [ ] `[Human]` All APKs in `apks/` auto-install when `unlock.bat` runs — no separate step needed
 - [ ] `[Human]` Test AirScreen or Web Video Caster for phone → console casting
 
 ### Phase 4 — Lock Down & Harden
