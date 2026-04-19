@@ -1,5 +1,7 @@
 # treadmill-ui
 
+> **Internal — keep private.** This repository contains home network configuration and device-specific infrastructure details. Do not make public.
+
 Replace the proprietary iFit platform on a NordicTrack Gen 5 treadmill with open, locally-controlled software — no cloud account, no subscription, no lock-in.
 
 ## Goals
